@@ -1,0 +1,17 @@
+[Unit]
+Description=DePinGuard Verifier API and Live Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/depinguard
+ExecStart=/opt/depinguard/depinguard-verifier
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+User=root
+
+[Install]
+WantedBy=multi-user.target

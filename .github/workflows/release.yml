@@ -1,0 +1,90 @@
+# Copyright (c) 2026 DescartC
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x64
+            archive_ext: tar.gz
+          - os: windows-latest
+            target: windows-x64
+            archive_ext: zip
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binaries
+        run: cargo build --release -p depinguard-agent -p depinguard-verifier
+
+      - name: Package Linux archive
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          PKG="depinguard-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          mkdir -p "${PKG}/deploy"
+          cp target/release/depinguard-agent "${PKG}/"
+          cp target/release/depinguard-verifier "${PKG}/"
+          if [ -f config.toml ]; then cp config.toml "${PKG}/"; fi
+          cp deploy/install.sh deploy/install-verifier.sh deploy/*.service "${PKG}/deploy/" 2>/dev/null || true
+          chmod +x "${PKG}/depinguard-agent" "${PKG}/depinguard-verifier" "${PKG}/deploy/"*.sh 2>/dev/null || true
+          tar -czf "${PKG}.tar.gz" "${PKG}"
+
+      - name: Package Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $pkg = "depinguard-$env:GITHUB_REF_NAME-${{ matrix.target }}"
+          New-Item -ItemType Directory -Force -Path "$pkg\deploy" | Out-Null
+          Copy-Item "target\release\depinguard-agent.exe" "$pkg\"
+          Copy-Item "target\release\depinguard-verifier.exe" "$pkg\"
+          if (Test-Path "config.toml") { Copy-Item "config.toml" "$pkg\" }
+          if (Test-Path "deploy\install-windows.ps1") { Copy-Item "deploy\install-windows.ps1" "$pkg\deploy\" }
+          if (Test-Path "deploy\set-endpoint.ps1") { Copy-Item "deploy\set-endpoint.ps1" "$pkg\deploy\" }
+          if (Test-Path "deploy\start-verifier.bat") { Copy-Item "deploy\start-verifier.bat" "$pkg\deploy\" }
+          Compress-Archive -Path "$pkg" -DestinationPath "$pkg.zip" -Force
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: depinguard-${{ matrix.target }}
+          path: depinguard-${{ github.ref_name }}-${{ matrix.target }}.${{ matrix.archive_ext }}
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip

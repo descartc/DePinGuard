@@ -1,0 +1,9 @@
+﻿services:
+  verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: depinguard-verifier
+    restart: unless-stopped
+    ports:
+      - "8085:8085"

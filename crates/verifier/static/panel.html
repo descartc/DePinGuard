@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DePinGuard Verifier — Live Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">DG</div>
+        <div>
+          <h1>DePinGuard Verifier</h1>
+          <p class="subtitle">Cryptographically verified DePIN node telemetry &middot; Ed25519 + SHA-256</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="live-pill"><span class="pulse-dot"></span> Live</span>
+        <span class="updated" id="last-updated">Syncing...</span>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Cluster Summary">
+      <div class="stat-card">
+        <div class="stat-label">Online Nodes</div>
+        <div class="stat-value text-green" id="online-count">0</div>
+        <div class="stat-hint" id="online-ratio">0% reachable</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Nodes</div>
+        <div class="stat-value" id="total-count">0</div>
+        <div class="stat-hint">Registered identities</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Verified Heartbeats</div>
+        <div class="stat-value text-blue" id="verified-total">0</div>
+        <div class="stat-hint">Valid Ed25519 signatures</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rejected Invalid</div>
+        <div class="stat-value text-red" id="rejected-count">0</div>
+        <div class="stat-hint">Tampered or bad signatures</div>
+      </div>
+    </section>
+
+    <section class="charts-grid" aria-label="Cluster Telemetry Charts">
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Average CPU Utilization</h2>
+            <p class="panel-sub">Rolling cluster load (last 30 samples)</p>
+          </div>
+          <div class="chart-readout text-blue" id="cpu-avg-readout">0.0%</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cpu-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Average RAM Utilization</h2>
+            <p class="panel-sub">Rolling memory pressure (last 30 samples)</p>
+          </div>
+          <div class="chart-readout text-purple" id="ram-avg-readout">0.0%</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="ram-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel table-panel" aria-label="Monitored Nodes">
+      <div class="panel-header">
+        <div>
+          <h2>Monitored Nodes</h2>
+          <p class="panel-sub">Real-time host resources, watched targets, and cryptographic proof metadata</p>
+        </div>
+        <span class="endpoint-chip">/status &middot; /metrics</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Node ID</th>
+              <th>Status</th>
+              <th>CPU</th>
+              <th>RAM</th>
+              <th>Disk</th>
+              <th>Watched Targets</th>
+              <th>Verified</th>
+              <th>Last Sig</th>
+              <th>Age</th>
+            </tr>
+          </thead>
+          <tbody id="nodes-tbody">
+            <tr>
+              <td colspan="9" class="empty-state">Waiting for signed heartbeats...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/panel.js"></script>
+</body>
+</html>

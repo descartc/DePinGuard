@@ -1,0 +1,12 @@
+node_id = "depin-node-01"
+interval_secs = 30
+cpu_alert_threshold = 90.0
+ram_alert_threshold = 90.0
+webhook_url = ""
+heartbeat_endpoint = "http://127.0.0.1:8085/heartbeat"
+
+# İzlenecek sistem süreçleri (ör. ["solana-validator", "nginx"])
+watch_processes = []
+
+# İzlenecek Docker konteyner adları (ör. ["grass-node", "akash-provider"])
+watch_docker_containers = []
