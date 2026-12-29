@@ -110,6 +110,30 @@ cargo build --release --workspace
 * [ ] Browser-based standalone verifier (`verify.html`)
 * [ ] On-chain attestation bridge (Solana / EVM proof anchoring)
 
+## Updating the Verifier IP / Endpoint
+
+If your verifier moves to a different machine, WSL2 instance, or LAN IP address, update `heartbeat_endpoint` in the agent's `config.toml` and restart the agent.
+
+* **Local / WSL2 Docker (same machine):** `[http://127.0.0.1:8085/heartbeat](http://127.0.0.1:8085/heartbeat)`
+* **LAN / Another machine:** `http://<VERIFIER_IP>:8085/heartbeat` (e.g., `[http://192.168.1.104:8085/heartbeat](http://192.168.1.104:8085/heartbeat)`)
+
+### Windows (PowerShell as Administrator)
+```powershell
+(Get-Content "C:\ProgramData\DePinGuard\config.toml" -Raw).Replace("192.168.1.104:8085", "127.0.0.1:8085") | Set-Content "C:\ProgramData\DePinGuard\config.toml" -Encoding UTF8 -NoNewline
+Restart-ScheduledTask -TaskName "DePinGuardAgent"
+```
+
+### Linux
+```bash
+sudo sed -i "s|<OLD_IP>:8085|<NEW_IP>:8085|g" /etc/depinguard/config.toml
+sudo systemctl restart depinguard-agent
+```
+
+### Verify
+```bash
+curl -s http://<NEW_IP>:8085/status
+```
+
 ---
 
 ## License
@@ -119,3 +143,4 @@ cargo build --release --workspace
 ## Copyright
 
 Copyright (c) 2026 DescartC.
+---
