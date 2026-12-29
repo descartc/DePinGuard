@@ -99,17 +99,6 @@ cargo build --release --workspace
 
 ---
 
-## Roadmap
-
-* [x] Core SHA-256 + Ed25519 verification engine (`depinguard-core`)
-* [x] Node telemetry agent (`depinguard-agent`)
-* [x] Axum verifier with embedded dashboard & Prometheus `/metrics`
-* [x] Full 128-character Ed25519 signature display
-* [x] Docker & Docker Compose deployment
-* [x] Standalone offline CLI verifier (`depinguard-verify`)
-* [ ] Browser-based standalone verifier (`verify.html`)
-* [ ] On-chain attestation bridge (Solana / EVM proof anchoring)
-
 ## Updating the Verifier IP / Endpoint
 
 If your verifier moves to a different machine, WSL2 instance, or LAN IP address, update `heartbeat_endpoint` in the agent's `config.toml` and restart the agent.
@@ -133,6 +122,17 @@ sudo systemctl restart depinguard-agent
 ```bash
 curl -s http://<NEW_IP>:8085/status
 ```
+
+## Roadmap
+
+* [x] Core SHA-256 + Ed25519 verification engine (`depinguard-core`)
+* [x] Node telemetry agent (`depinguard-agent`)
+* [x] Axum verifier with embedded dashboard & Prometheus `/metrics`
+* [x] Full 128-character Ed25519 signature display
+* [x] Docker & Docker Compose deployment
+* [x] Standalone offline CLI verifier (`depinguard-verify`)
+* [ ] Browser-based standalone verifier (`verify.html`)
+* [ ] On-chain attestation bridge (Solana / EVM proof anchoring)
 
 ---
 
