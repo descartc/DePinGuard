@@ -1,0 +1,18 @@
+﻿{
+  "updated_at": "2026-12-30T15:13:00Z",
+  "nodes": [
+    {
+      "node_id": "depin-node-01",
+      "updated_at": "2026-12-30T14:52:37Z",
+      "payload": {
+        "node_id": "depin-node-01",
+        "cpu_usage_pct": 6.7,
+        "ram_used_mb": 13419,
+        "ram_total_mb": 16167,
+        "uptime_secs": 19423
+      },
+      "pubkey_hex": "1a8525a9e2d0da6e3af555f171b0c0eb4b33e613eef60c41a59c44b0f1ffe762",
+      "signature_hex": "2e0ed30288c70d4fd6519c91e1aebe9733ecbf43584b191f1ce0c8f58c9f1de29826e236a1f6ed7a7fd2c2cc90953ea3c356a38c51f616be78c6f88dedc2b101"
+    }
+  ]
+}
